@@ -1,6 +1,6 @@
 # Architecture decisions
 
-One short file per durable decision, named `NNNN-title.md`: context, decision, consequences, and links to the affected code. Record a decision here when it would otherwise be debated again.
+One short file per durable decision, named `NNNN-title.md`: context, the decision, and why. The code shows what the app does; an ADR records why. When the code moves on from a decision, write a new ADR that lists the old approach under considered options, and delete the old one. Record a decision here when it would otherwise be debated again.
 
 | ADR | Decision |
 | --- | --- |

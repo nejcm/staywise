@@ -1,7 +1,5 @@
 # 0006: Agent access through personal tokens and our own OAuth server
 
-**Status:** accepted, 2026-10-22
-
 ## Context
 
 Hosts want their own AI agent (Claude, ChatGPT, an IDE agent) to read and maintain their properties: guide sections, reservations, the inbox state. Staywise ships no agent of its own. The agent sees untrusted guest-adjacent text and writes text that guests read, so it is treated as a bearer of narrow delegated rights, never as the host.
@@ -37,7 +35,7 @@ Clients differ in what they can send. Claude Code, Cursor and VS Code take a sta
 
 ### Injection guard
 
-Every agent write to guest-visible text (`update_property` name and address, `upsert_section`, `review_translation`) is refused if it adds a link, email, phone number or IBAN that the text did not already contain (Q21). Text is NFKC-folded first; zero-width characters are dropped; Unicode dashes, the minus sign and middle dots fold to `-` unless spaced on both sides and ideographic full stops to `.`; comma-separated digit runs fold when `+`-prefixed or grouped in 2–4 digits; `(dot)` and `(at)` spellings fold; dotted quads count as links; IBANs may be grouped with spaces or dashes. Only plausible ISO and dotted dates (including `10.–12. 11. 2026` ranges) and `HH:MM` times are blanked before counting phone digits. Section writes also keep a revision with one-click revert and an agent-edited marker.
+Every agent write to guest-visible text (`update_property` name and address, `upsert_section`, `review_translation`) is refused if it adds a link, email, phone number or IBAN that the text did not already contain (Q21). Text is normalized first (Unicode folding, obfuscated separators and spellings such as `(dot)`), and plausible dates and times are blanked before counting phone digits. Section writes also keep a revision with one-click revert and an agent-edited marker.
 
 Accepted residuals, all needing text a guest would have to reassemble:
 - a capital or a one-sided space after a spaced dot (`evil . Example`, `evil .example`), or `evil dot example`;
@@ -85,5 +83,3 @@ The guard is a speed bump against laundering a scam contact into a guide, not a 
 - A consent whose code is never redeemed leaves a grant with no tokens. It is hidden from settings and removed by retention cleanup.
 - New clients beyond claude.ai and ChatGPT need a code change to the allowlist.
 - Real-client behaviour (claude.ai, ChatGPT developer mode) is verified on staging during the pilot, not in CI.
-
-Code: `src/features/agent/`, `src/routes/mcp.ts`, `src/routes/oauth.*`, `src/routes/[.]well-known.*`, `supabase/migrations/20261023090000_agent_grants.sql`, `20261024090000_agent_access_runtime.sql`, `20261025090000_agent_oauth.sql`, `supabase/tests/agent_*.sql`.
