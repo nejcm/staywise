@@ -26,6 +26,20 @@ No app, no guest account, no booking-system integration.
 
 External gates still open: deployment, real SMTP, provider backup/PITR, hosted Auth session policy, Netlify overwriting a client-sent `x-nf-geo`, physical-device checks, the legal privacy policy, and the five-host pilot.
 
+## Screenshots
+
+Synthetic data.
+
+| Host dashboard | Host inbox |
+| --- | --- |
+| ![Host dashboard](assets/host-dashboard.png) | ![Host inbox](assets/host-inbox.png) |
+| **Guide editor** | **Share link and QR** |
+| ![Guide editor](assets/host-guide-editor.png) | ![Share link and QR](assets/host-share-qr.png) |
+
+| Guest guide | Guide sections | Ask your host | Coast theme |
+| --- | --- | --- | --- |
+| <img src="assets/guest-guide-home-mobile.png" alt="Guest guide home" width="180"> | <img src="assets/guest-guide-sections-mobile.png" alt="Guide sections" width="180"> | <img src="assets/guest-ask-host-mobile.png" alt="Ask your host" width="180"> | <img src="assets/guest-guide-coast-theme-mobile.png" alt="Coast theme" width="180"> |
+
 ## Quick start
 
 Prerequisites: Bun (pinned in `package.json`), Docker (local Supabase), Node.js 24+.
