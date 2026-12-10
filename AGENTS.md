@@ -40,12 +40,9 @@ Staywise: guest portal for independent vacation-rental owners. TanStack Start (R
 | Audit | `bun run audit` |
 | Verify | `bun run verify` |
 
-Enable the commit template once per clone: `git config --local commit.template .gitmessage`.
-
 ## Change workflow
 
-- Trace the relevant code path and callers before editing shared behavior.
-- Add or update tests for behavior changes and keep docs accurate.
-- Run the narrowest relevant checks, then `bun run verify` when practical.
+- Add or update tests for behavior changes.
+- Run the narrowest relevant checks, then `bun run verify` before handing off.
 - Do not weaken checks to make a change pass; explain intentional exceptions beside the config and here.
 - Do not run deployment, release, `db:reset`, or other destructive commands as a test.

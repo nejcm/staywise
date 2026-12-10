@@ -46,6 +46,7 @@ Prerequisites: Bun (pinned in `package.json`), Docker (local Supabase), Node.js 
 
 ```sh
 bun install --frozen-lockfile
+git config --local commit.template .gitmessage
 cp .env.example .env.local     # never commit real values
 bun run db:start               # local Supabase stack (Docker)
 bun run dev                    # http://localhost:3000
