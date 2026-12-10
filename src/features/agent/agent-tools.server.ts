@@ -723,7 +723,8 @@ export function agentServer(principal: AgentPrincipal): McpServer {
       'move_section',
       {
         title: 'Move a guide section',
-        description: 'Move a section one place up or down in the guide.',
+        description:
+          'Move a section one place up or down in the guide. Moving the first section up or the last one down leaves the order as it is. An unknown property or section returns Not found.',
         inputSchema: moveSectionToolInput,
         outputSchema: changedOutput,
         ...contentWrite,
@@ -782,7 +783,8 @@ export function agentServer(principal: AgentPrincipal): McpServer {
       'revoke_stay_link',
       {
         title: 'Revoke a stay link',
-        description: "Turn off a reservation's guest link. Guests of that stay lose access at once.",
+        description:
+          "Turn off a reservation's guest link. Guests of that stay lose access at once. Returns Not found if the reservation has no active link, including one already revoked.",
         inputSchema: stayInput,
         outputSchema: changedOutput,
         annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
@@ -798,7 +800,8 @@ export function agentServer(principal: AgentPrincipal): McpServer {
       'mark_inbox_handled',
       {
         title: 'Mark a guest message handled',
-        description: 'Mark one inbox message as handled. Message text stays in the Staywise inbox.',
+        description:
+          'Mark one inbox message as handled. Message text stays in the Staywise inbox. A message already handled returns changed: false; an unknown message returns Not found.',
         inputSchema: messageInput,
         outputSchema: changedOutput,
         annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
@@ -817,7 +820,8 @@ function registerReadTools(server: McpServer, principal: AgentPrincipal) {
     'list_properties',
     {
       title: 'List properties',
-      description: "The host's properties, or the one property this token is limited to.",
+      description:
+        "The host's properties, or the one property this token is limited to. Use the returned ids as propertyId.",
       inputSchema: z.strictObject({}),
       outputSchema: listPropertiesOutput,
       annotations: readOnly,
